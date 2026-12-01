@@ -1,7 +1,7 @@
 FROM node:16-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install
 COPY . .
 ENV CI=false
 RUN npm run build
